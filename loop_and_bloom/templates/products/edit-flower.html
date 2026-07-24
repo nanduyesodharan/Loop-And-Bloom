@@ -1,0 +1,126 @@
+{% extends 'base.html' %}
+
+{% block section %}
+
+<section class="container mt-5">
+  <div class="row justify-content-center">
+    <div class="col-lg-8">
+      <div class="card shadow-sm">
+        <div class="card-body">
+          <h3 class="card-title text-center text-primary mb-4">🌸 Edit Flower Arrangement</h3>
+          <form method="POST" action="" enctype="multipart/form-data">
+            {% csrf_token %}
+            <div class="mb-3">
+              <label class="form-label">Flower Name</label>
+              <!-- <input type="text" name="name" class="form-control" required> -->
+              {{ form.name }}
+              {% if form.name.errors %}
+              <p class="small" style="color: red;">{{ form.name.errors.0 }}</p>
+              {% endif %}
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label">Description</label>
+              <!-- <textarea name="description" rows="3" class="form-control" required></textarea> -->
+               {{ form.description }}
+               {% if form.description.errors %}
+               <p class="small" style="color: red;">{{ form.description.errors.0 }}</p>
+               {% endif %}
+            </div>
+
+            <div class="mb-3">
+                <div class="row">
+                    <div class="col-9">
+
+                        <label class="form-label">Product Image</label>
+                        <!-- <input type="file" name="photo" class="form-control" required> -->
+                         {{ form.photo }}
+                         {% if form.photo.errors %}
+                         <p class="small" style="color: red;">{{ form.photo.errors.0 }}</p>
+                         {% endif %}
+
+                    </div>
+                    <div class="col-3">
+                        <img src="{{ form.instance.photo.url }}" style="width: 100%; height: 200px; object-fit: cover;" alt="">
+                    </div>
+                </div>
+              </div>
+              
+              <div class="row">
+                <div class="col-md-6 mb-3">
+                  <label class="form-label">Category</label>
+                  <!-- <select name="category" class="form-select" required>
+                    <option value="Potted Collection">Potted Collection</option>
+                    <option value="Bouquet Collection">Bouquet Collection</option>
+                  </select> -->
+                  {{ form.category }}
+                  {% if form.category.errors %}
+                  <p class="small" style="color: red;">{{ form.photo.errors.0 }}</p>
+                  {% endif %}
+                </div>
+                
+                <div class="col-md-6 mb-3">
+                  <label class="form-label">Flower Type</label>
+                  <!-- <select name="flower_type" class="form-select" required>
+                    <option value="Sunflower">Sunflower</option>
+                    <option value="Lily">Lily</option>
+                  </select> -->
+                  
+                  {{ form.flower_type }}
+                  {% if form.flower_type.errors %}
+                  <p class="small" style="color: red;">{{ form.flower_type.errors.0 }}</p>
+                  {% endif %}
+                </div>
+                
+                <div class="col-md-6 mb-3">
+                  <label class="form-label">Color Theme</label>
+                  <!-- <select name="color" class="form-select">
+                    <option value="Red">Red</option>
+                    <option value="White">White</option>
+                    <option value="Purple">Purple</option>
+                    <option value="Yellow">Yellow</option>
+                  </select> -->
+                  
+                  {{ form.color }}
+                  {% if form.color.errors %}
+                  <p class="small" style="color: red;">{{ form.color.errors.0 }}</p>
+                  {% endif %}
+                </div>
+                
+                <div class="col-md-6 mb-3">
+                  <label class="form-label">Availability</label><br>
+                  {% for radio in form.is_available %}
+                  <div class="form-check form-check-inline">
+                    {{ radio.tag }}
+                    <label class="form-check-label">{{ radio.choice_label }}</label>
+                  </div>
+                  {% endfor %}
+                  {% if form.is_available.errors %}
+                  <p class="small" style="color: red;">{{ form.is_available.errors.0 }}</p>
+                  {% endif %}
+                </div>
+                
+                <div class="col-md-6 mb-3">
+                  <label class="form-label">Price</label>
+                  <!-- <input type="number" name="price" class="form-control" placeholder="Enter price in ₹" required> -->
+                  {{ form.price }}
+                  {% if form.price.errors %}
+                  <p class="small" style="color: red;">{{ form.price.errors.0 }}</p>
+                  {% endif %}
+            </div>
+
+
+            </div>
+
+            <div class="text-center mt-4">
+              <button type="submit" class="btn btn-primary px-4">Update</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+{% endblock %}
