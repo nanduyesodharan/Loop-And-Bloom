@@ -1,0 +1,70 @@
+{% extends 'base.html' %}
+
+{% block section %}
+
+
+
+<section class="container mt-5">
+  <div class="row justify-content-center">
+    <div class="col-lg-10">
+      <div class="card shadow-sm">
+        <div class="card-body">
+          <h3 class="card-title text-center text-primary mb-4">💖 My Wishlist</h3>
+
+          <div class="row g-4">
+            
+            <!-- Wishlist Item 1 -->
+
+
+            {% for flower in wishlist_items %}
+            <div class="col-12">
+              <div class="card shadow-sm mb-3">
+                <div class="row g-0 align-items-center">
+                  
+                  <!-- Image -->
+                  <div class="col-md-4">
+                    <img style="width: 200px;height: 250px; object-fit: fill;" src="{{ flower.photo.url }}" 
+                         class="rounded-start"  alt="">
+                  </div>
+
+                  <!-- Details -->
+                  <div class="col-md-8">
+                    <div class="card-body">
+                      <h5 class="card-title">{{ flower.name }}</h5>
+                      <p class="card-text text-muted small">
+                        {{ flower.description }}
+                      </p>
+                      <p class="fw-bold" style="color: green;">₹ {{ flower.price }} </p>
+
+                      <p class="fw-bold">{{ flower.category }}</p>
+
+                      <div class="d-flex gap-2">
+                        {% if not flower.is_available %}
+                          <button class="text-black-50 btn-cart border border-0 me-3 px-4 pt-3 pb-3" disabled>Not Available</button>
+                        {% else %}
+                          <a  href="{% url 'add-cart' flower.uuid %}" class="btn btn-sm btn-primary">
+                            🛒 Add to Cart
+                          </a>
+                        {% endif %}
+                        <a href="{% url 'remove-wishlist' flower.uuid %}"class="btn btn-sm btn-outline-danger">❌ Remove</a>
+                      </div>
+                    </div>
+                  </div>
+
+                </div>
+              </div>
+            </div>
+            {% endfor %}
+            {% if not wishlist_items %}
+            <h3 class="col-md-8">WishList is Empty</h3>
+            {% endif %}
+          </div> <!-- row -->
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+
+{% endblock %}

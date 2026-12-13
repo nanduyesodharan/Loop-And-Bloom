@@ -1,0 +1,249 @@
+{% extends 'base.html' %}
+{% block section %}
+
+
+
+<section class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-12">
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <h3 class="card-title text-center mb-4">
+                        📦 All Orders
+                    </h3>
+                    <div class="table-responsive">
+                        <table class="table table-bordered table-hover align-middle">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>#</th>
+                                    <th>Order ID</th>
+                                    <th>User</th>
+                                    <th>Flowers</th>
+                                    <th>Total Price</th>
+                                    <th>Payment</th>
+                                    <th>Delivery Address</th>
+                                    <th>Status</th>
+                                    <th>Contact</th>
+                                    <th>Created At</th>
+                                    <th>Delivered At</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for order in orders %}
+                                <tr>
+                                    
+                                    <td>
+                                        {{ forloop.counter }}
+                                    </td>
+                                    
+                                    <td>
+                                        <strong>
+                                            {{ order.order_id }}
+                                        </strong>
+                                    </td>
+                                    
+                                    <td>
+                                        {{ order.user.username }}
+                                    </td>
+                                    
+                                    <td>
+                                        {% for flower in order.flowers.all %}
+                                            <div class="mb-1">
+                                                🌸 {{ flower.name }}
+                                            </div>
+                                        {% empty %}
+                                            <span class="text-muted">
+                                                No flowers
+                                            </span>
+                                        {% endfor %}
+                                    </td>
+                                    
+                                    <td>
+                                        <strong>
+                                            ₹{{ order.total_price }}
+                                        </strong>
+                                    </td>
+                                    
+                                    <td>
+                                        {% if order.payment_option == 'COD' %}
+                                            <span style="background-color: #ffc107;" class="badge text-dark">
+                                                COD
+                                            </span>
+                                        {% elif order.payment_option == 'Online' %}
+                                            <span style="background-color: #198754;" class="badge">
+                                                Online
+                                            </span>
+                                        {% else %}
+                                            <span style="background-color: #6c757d;" class="badge">
+                                                Not Selected
+                                            </span>
+                                        {% endif %}
+                                    </td>
+                                    
+                                    <td>
+                                        {% if order.delivery_address %}
+                                            <div>
+                                                <strong>
+                                                    {{ order.delivery_address.house_num_or_building_name }}
+                                                </strong>
+                                            </div>
+                                            <div>
+                                                {{ order.delivery_address.landmark }}
+                                            </div>
+                                            <div>
+                                                {{ order.delivery_address.place }}
+                                            </div>
+                                            <div>
+                                                PIN: {{ order.delivery_address.pincode }}
+                                            </div>
+                                        {% else %}
+                                            <span class="text-muted">
+                                                No delivery address
+                                            </span>
+                                        {% endif %}
+                                    </td>
+                                    
+                                    <td>
+                                        {% if order.status == 'Placed' %}
+                                            <span style="background-color: blue;" class="badge ">
+                                                Placed
+                                            </span>
+                                        {% elif order.status == 'Processing' %}
+                                            <span style="background-color: #ffc107;" class="badge text-dark">
+                                                Processing
+                                            </span>
+                                        {% elif order.status == 'Shipped' %}
+                                            <span style="background-color: #5bc0de;" class="badge  text-dark">
+                                                Shipped
+                                            </span>
+                                        {% elif order.status == 'Delivered' %}
+                                            <span style="background-color: #198754;" class="badge">
+                                                Delivered
+                                            </span>
+                                        {% elif order.status == 'Cancelled' %}
+                                            <span style="background-color: red;" class="badge">
+                                                Cancelled
+                                            </span>
+                                        {% endif %}
+                                    </td>
+                                    
+                                    <td>
+                                        {% if order.user.phone %}
+                                            <span style="background-color: #198754;" class="badge">
+                                                {{ order.user.phone }}
+                                            </span>
+                                        {% endif %}
+                                    </td>
+                                    
+                                    <td>
+                                        {{ order.created_at|date:"d M Y, h:i A" }}
+                                    </td>
+                                    
+                                    <td>
+                                        {% if order.delivered_at %}
+                                            {{ order.delivered_at|date:"d M Y, h:i A" }}
+                                        {% else %}
+                                            <span class="text-muted">
+                                                Not delivered
+                                            </span>
+                                        {% endif %}
+                                    </td>
+                                </tr>
+                                {% empty %}
+                                <tr>
+                                    <td colspan="11" class="text-center py-5">
+                                        <h5 class="text-muted">
+                                            📦 No orders found
+                                        </h5>
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                    <!-- Pagination -->
+            {% if orders.has_other_pages %}
+
+            <nav aria-label="Order pagination" class="mt-4">
+
+                <ul class="pagination justify-content-center">
+
+
+                    <!-- Previous -->
+                    {% if orders.has_previous %}
+
+                    <li class="page-item">
+
+                        <a class="page-link"
+                           href="?page={{ orders.previous_page_number }}">
+                            Previous
+                        </a>
+
+                    </li>
+
+                    {% else %}
+
+                    <li class="page-item disabled">
+
+                        <span class="page-link">
+                            Previous
+                        </span>
+
+                    </li>
+
+                    {% endif %}
+
+
+                    <!-- Page Numbers -->
+                    {% for num in orders.paginator.page_range %}
+
+                    <li class="page-item
+                        {% if orders.number == num %}active{% endif %}">
+
+                        <a class="page-link"
+                           href="?page={{ num }}">
+                            {{ num }}
+                        </a>
+
+                    </li>
+
+                    {% endfor %}
+
+
+                    <!-- Next -->
+                    {% if orders.has_next %}
+
+                    <li class="page-item">
+
+                        <a class="page-link"
+                           href="?page={{ orders.next_page_number }}">
+                            Next
+                        </a>
+
+                    </li>
+
+                    {% else %}
+
+                    <li class="page-item disabled">
+
+                        <span class="page-link">
+                            Next
+                        </span>
+
+                    </li>
+
+                    {% endif %}
+
+
+                </ul>
+
+            </nav>
+
+            {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+{% endblock %}

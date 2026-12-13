@@ -1,0 +1,252 @@
+{% extends 'base.html' %}
+
+{% block section %}
+
+<section class="container mt-5 mb-5">
+
+    <div class="row justify-content-center">
+
+        <div class="col-lg-12">
+
+            <h3 class="text-center text-primary mb-4">
+                🗑️ Deleted Flowers
+            </h3>
+
+
+            {% if deleted_flowers %}
+
+            <div class="card shadow-sm">
+
+                <div class="card-body">
+
+                    <div class="table-responsive">
+
+                        <table class="table table-bordered table-hover align-middle">
+
+                            <thead class="table-light">
+
+                                <tr>
+
+                                    <th>#</th>
+                                    <th>Photo</th>
+                                    <th>Name</th>
+                                    <th>Category</th>
+                                    <th>Flower Type</th>
+                                    <th>Color</th>
+                                    <th>Price</th>
+                                    <th>Action</th>
+
+                                </tr>
+
+                            </thead>
+
+
+                            <tbody>
+
+                                {% for flower in deleted_flowers %}
+
+                                <tr>
+
+                                    <td>
+                                        {{ forloop.counter0|add:deleted_flowers.start_index }}
+                                    </td>
+
+
+                                    <td>
+
+                                        {% if flower.photo %}
+
+                                        <img
+                                            src="{{ flower.photo.url }}"
+                                            alt="{{ flower.name }}"
+                                            style="
+                                                width: 70px;
+                                                height: 70px;
+                                                object-fit: cover;
+                                                border-radius: 8px;
+                                            "
+                                        >
+
+                                        {% else %}
+
+                                        <span class="text-muted">
+                                            No Image
+                                        </span>
+
+                                        {% endif %}
+
+                                    </td>
+
+
+                                    <td>
+                                        <strong>
+                                            {{ flower.name }}
+                                        </strong>
+                                    </td>
+
+
+                                    <td>
+                                        {{ flower.category.name }}
+                                    </td>
+
+
+                                    <td>
+                                        {{ flower.flower_type.name }}
+                                    </td>
+
+
+                                    <td>
+                                        {{ flower.color.name }}
+                                    </td>
+
+
+                                    <td>
+                                        ₹{{ flower.price }}
+                                    </td>
+
+
+                                    <td>
+
+                                        <form method="post" action="{% url 'restore-flower' flower.uuid %}" style="display: inline;">
+                                            {% csrf_token %}
+
+                                            <button type="submit" class="btn btn-outline-success btn-sm">
+                                                Restore
+                                            </button>
+
+                                        </form>
+
+                                    </td>
+
+                                </tr>
+
+                                {% endfor %}
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- Pagination -->
+
+            {% if deleted_flowers.has_other_pages %}
+
+            <nav class="mt-4">
+
+                <ul class="pagination justify-content-center">
+
+
+                    <!-- Previous -->
+
+                    {% if deleted_flowers.has_previous %}
+
+                    <li class="page-item">
+
+                        <a
+                            class="page-link"
+                            href="?page={{ deleted_flowers.previous_page_number }}"
+                        >
+                            Previous
+                        </a>
+
+                    </li>
+
+                    {% else %}
+
+                    <li class="page-item disabled">
+
+                        <span class="page-link">
+                            Previous
+                        </span>
+
+                    </li>
+
+                    {% endif %}
+
+
+                    <!-- Page Numbers -->
+
+                    {% for num in deleted_flowers.paginator.page_range %}
+
+                    <li
+                        class="page-item
+                        {% if deleted_flowers.number == num %}
+                            active
+                        {% endif %}"
+                    >
+
+                        <a
+                            class="page-link"
+                            href="?page={{ num }}"
+                        >
+                            {{ num }}
+                        </a>
+
+                    </li>
+
+                    {% endfor %}
+
+
+                    <!-- Next -->
+
+                    {% if deleted_flowers.has_next %}
+
+                    <li class="page-item">
+
+                        <a
+                            class="page-link"
+                            href="?page={{ deleted_flowers.next_page_number }}"
+                        >
+                            Next
+                        </a>
+
+                    </li>
+
+                    {% else %}
+
+                    <li class="page-item disabled">
+
+                        <span class="page-link">
+                            Next
+                        </span>
+
+                    </li>
+
+                    {% endif %}
+
+
+                </ul>
+
+            </nav>
+
+            {% endif %}
+
+
+            {% else %}
+
+            <!-- No deleted flowers -->
+
+            <div class="text-center mt-5">
+
+                <h4 class="text-muted">
+                    🗑️ No Deleted Flowers Found
+                </h4>
+
+            </div>
+
+            {% endif %}
+
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

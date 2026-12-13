@@ -1,0 +1,82 @@
+{% extends 'base.html' %}
+
+{% block section %}
+
+<section class="container mt-5">
+
+    <h3 class="text-primary mb-4">
+        Order #{{ order.order_id }}
+    </h3>
+
+    <div class="card shadow-sm mb-4">
+        <div class="card-body">
+
+            <p>
+                <strong>Status:</strong>
+                {{ order.status }}
+            </p>
+
+            <p>
+                <strong>Total:</strong>
+                ₹{{ order.total_price }}
+            </p>
+
+            <p>
+                <strong>Payment:</strong>
+                {{ order.payment_option }}
+            </p>
+
+            <p>
+                <strong>Phone:</strong>
+                {{ order.user.phone }}
+            </p>
+
+            {% if order.status == 'Shipped' %}
+            <p>
+                <strong>Delivery Partner:</strong>
+                {{ order.delivery_partner_name }}
+            </p>
+            <p>
+                <strong>Tracking ID:</strong>
+                {{ order.tracking_id }}
+            </p>
+            {% endif %}
+
+        </div>
+    </div>
+
+    <h4>Ordered Flowers</h4>
+
+    {% for flower in order.flowers.all %}
+
+    <div class="card mb-3 shadow-sm">
+        <div class="row g-0">
+
+            <div class="col-md-3">
+                <img src="{{ flower.photo.url }}" class="img-fluid rounded container" style="width: 300px; height: 300px; object-fit: cover;" alt="{{ flower.name }}">
+            </div>
+
+            <div class="col-md-9">
+                <div class="card-body">
+
+                    <h5>{{ flower.name }}</h5>
+
+                    <p>{{ flower.description }}</p>
+
+                    <p style="color: #198754;" class="fw-bold">
+                        ₹{{ flower.price }}
+                    </p>
+
+                    <p>{{ flower.category }}</p>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    {% endfor %}
+
+</section>
+
+{% endblock %}

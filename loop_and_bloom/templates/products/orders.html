@@ -1,0 +1,267 @@
+{% extends 'base.html' %}
+
+{% block section %}
+
+<section class="container mt-5">
+
+    <div class="row justify-content-center">
+
+        <div class="col-lg-8">
+
+            <!-- Page Heading -->
+            <h3 class="text-center text-primary mb-4">
+                📦 My Orders
+            </h3>
+
+
+            <!-- Orders -->
+            {% for order in orders %}
+
+            <div class="card shadow-sm mb-3">
+
+                <div class="card-body">
+
+                    <!-- Order Header -->
+                    <div class="d-flex justify-content-between align-items-center">
+
+                        <!-- Left Side -->
+                        <div>
+
+                            <h5 class="mb-1">
+                                Order #{{ order.order_id }}
+                            </h5>
+
+                            <small class="text-muted">
+                                {{ order.created_at|date:"d M Y, h:i A" }}
+                            </small>
+
+                            <br>
+
+                            <small class="text-muted">
+                                {{ order.flowers.count }}
+                                item{{ order.flowers.count|pluralize }}
+                            </small>
+
+                        </div>
+
+
+                        <!-- Right Side -->
+                        <div class="text-end">
+
+                            <h5 class="mb-2">
+                                ₹{{ order.total_price }}
+                            </h5>
+
+
+                            <!-- Order Status -->
+
+                            {% if order.status == 'Placed' %}
+
+                                <span style="
+                                    background-color: blue;
+                                    color: white;
+                                    padding: 4px 8px;
+                                    border-radius: 5px;
+                                    font-size: 13px;
+                                ">
+                                    {{ order.status }}
+                                </span>
+
+
+                            {% elif order.status == 'Processing' %}
+
+                                <span style="
+                                    background-color: #ffc107;
+                                    color: black;
+                                    padding: 4px 8px;
+                                    border-radius: 5px;
+                                    font-size: 13px;
+                                ">
+                                    {{ order.status }}
+                                </span>
+
+
+                            {% elif order.status == 'Shipped' %}
+
+                                <span style="
+                                    background-color: #5bc0de;
+                                    color: black;
+                                    padding: 4px 8px;
+                                    border-radius: 5px;
+                                    font-size: 13px;
+                                ">
+                                    {{ order.status }}
+                                </span>
+
+
+                            {% elif order.status == 'Delivered' %}
+
+                                <span style="
+                                    background-color: #198754;
+                                    color: white;
+                                    padding: 4px 8px;
+                                    border-radius: 5px;
+                                    font-size: 13px;
+                                ">
+                                    {{ order.status }}
+                                </span>
+
+
+                            {% elif order.status == 'Cancelled' %}
+
+                                <span style="
+                                    background-color: red;
+                                    color: white;
+                                    padding: 4px 8px;
+                                    border-radius: 5px;
+                                    font-size: 13px;
+                                ">
+                                    {{ order.status }}
+                                </span>
+
+                            {% endif %}
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- Divider -->
+                    <hr>
+
+
+                    <!-- Buttons -->
+                    <div class="d-flex gap-2">
+
+                        <!-- View Details -->
+                        <a href="{% url 'order-detail' order.order_id %}"
+                           class="btn btn-outline-success btn-sm">
+                            View Details
+                        </a>
+
+
+                        <!-- Cancel Order -->
+                        {% if order.status == 'Placed' or order.status == 'Processing' %}
+
+                        <form method="post"
+                              action="{% url 'cancel-order' order.order_id %}">
+
+                            {% csrf_token %}
+
+                            <button type="submit"
+                                    class="btn btn-outline-danger btn-sm">
+                                Cancel Order
+                            </button>
+
+                        </form>
+
+                        {% endif %}
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            {% empty %}
+
+            <!-- No Orders -->
+            <div class="text-center mt-5">
+
+                <h4 class="text-muted">
+                    No Previous Orders Found
+                </h4>
+
+            </div>
+
+            {% endfor %}
+
+
+            <!-- Pagination -->
+            {% if orders.has_other_pages %}
+
+            <nav aria-label="Order pagination" class="mt-4">
+
+                <ul class="pagination justify-content-center">
+
+
+                    <!-- Previous -->
+                    {% if orders.has_previous %}
+
+                    <li class="page-item">
+
+                        <a class="page-link"
+                           href="?page={{ orders.previous_page_number }}">
+                            Previous
+                        </a>
+
+                    </li>
+
+                    {% else %}
+
+                    <li class="page-item disabled">
+
+                        <span class="page-link">
+                            Previous
+                        </span>
+
+                    </li>
+
+                    {% endif %}
+
+
+                    <!-- Page Numbers -->
+                    {% for num in orders.paginator.page_range %}
+
+                    <li class="page-item
+                        {% if orders.number == num %}active{% endif %}">
+
+                        <a class="page-link"
+                           href="?page={{ num }}">
+                            {{ num }}
+                        </a>
+
+                    </li>
+
+                    {% endfor %}
+
+
+                    <!-- Next -->
+                    {% if orders.has_next %}
+
+                    <li class="page-item">
+
+                        <a class="page-link"
+                           href="?page={{ orders.next_page_number }}">
+                            Next
+                        </a>
+
+                    </li>
+
+                    {% else %}
+
+                    <li class="page-item disabled">
+
+                        <span class="page-link">
+                            Next
+                        </span>
+
+                    </li>
+
+                    {% endif %}
+
+
+                </ul>
+
+            </nav>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

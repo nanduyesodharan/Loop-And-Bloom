@@ -1,6 +1,6 @@
 from django import forms
 
-from .models import Flower  
+from .models import Flower,DeliveryAddress
 
 class ProductForm(forms.ModelForm):
 
@@ -24,8 +24,32 @@ class ProductForm(forms.ModelForm):
 
             'color':forms.Select(attrs={'class':'form-select'}),
 
-            'is_available':forms.RadioSelect(attrs={'class':'form-check-input border border-5'},choices=[(True,'Available'),(False,'Not Available')]),
-
             'price':forms.TextInput(attrs={'class':'form-control','placeholder':'Enter price in ₹'}),
 
+            'is_available':forms.RadioSelect(attrs={'class':'form-check-input border border-5'},choices=[(True,'Available'),(False,'Not Available')]),
+
+        }
+
+class DeliveryAddressForm(forms.ModelForm):
+
+    class Meta:
+
+        model = DeliveryAddress
+
+        fields = [
+            'house_num_or_building_name',
+            'landmark',
+            'place',
+            'pincode',
+        ]
+
+        widgets = {
+
+            'house_num_or_building_name': forms.TextInput(attrs={'class':'form-control'}),
+
+            'landmark': forms.Textarea(attrs={'class':'form-control','rows':2}),
+
+            'place': forms.TextInput(attrs={'class':'form-control'}),
+
+            'pincode': forms.TextInput(attrs={'class':'form-control'}),
         }

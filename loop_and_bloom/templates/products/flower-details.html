@@ -8,7 +8,10 @@
       <div class="card shadow-sm">
         <div class="card-body">
           <h3 class="card-title text-center text-primary mb-4">🌼 Flower Arrangement Details</h3>
-            <h4 class="text-center fw-bold">{{ flower.name }} <span class="mx-2"><a href="{% url 'flower-edit' flower.uuid %}"><i class="fa-solid fa-pen"></i></a></span> <span class="mx-2"><a href="{% url 'flower-delete' flower.uuid %}"><i class="fa-solid fa-trash"></i></a></span></h4>
+            {% allowed_roles request "['Admin']" as allowed %}
+
+              
+            <h4 class="text-center fw-bold">{{ flower.name }} {% if allowed %}<span class="mx-2"><a href="{% url 'flower-edit' flower.uuid %}"><i class="fa-solid fa-pen"></i></a></span> <span class="mx-2"><a href="{% url 'flower-delete' flower.uuid %}"><i class="fa-solid fa-trash"></i></a></span>{% endif %}</h4>
 
           <p class="text-center text-muted">{{ flower.description }}</p>
 

@@ -1,0 +1,203 @@
+{% extends 'base.html' %}
+
+{% block section %}
+<br><br><br><br><br>
+
+<div class="container">
+
+    <div class="row justify-content-center">
+
+        <div class="col-md-8">
+
+            <div class="card shadow">
+
+                <div class="card-header bg-primary text-white">
+                    <h4>Order Lookup</h4>
+                </div>
+
+                <div class="card-body">
+
+                    <form method="post">
+                        {% csrf_token %}
+
+                        <div class="input-group mb-3">
+
+                            <input
+                                type="text"
+                                name="order_id"
+                                class="form-control"
+                                placeholder="Enter Order ID"
+                                required
+                            >
+
+                            <button
+                                type="submit"
+                                class="btn btn-primary">
+                                Search
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                    {% if order %}
+
+                    <hr>
+
+                    <table class="table table-bordered">
+
+                        <tr>
+                            <th>Order ID</th>
+                            <td>{{ order.order_id }}</td>
+                        </tr>
+
+                        <tr>
+                            <th>Customer</th>
+                            <td>{{ order.user.username }}</td>
+                        </tr>
+
+                        <tr>
+                            <th>Total Price</th>
+                            <td>₹ {{ order.total_price }}</td>
+                        </tr>
+
+                        <tr>
+                            <th>Status</th>
+                            <td>{{ order.status }}</td>
+                        </tr>
+
+                        <tr>
+                            <th>Payment Option</th>
+                            <td>{{ order.payment_option }}</td>
+                        </tr>
+
+                    </table>
+
+                    <form method="post">
+                        {% csrf_token %}
+
+                        <input
+                            type="hidden"
+                            name="order_id"
+                            value="{{ order.order_id }}"
+                        >
+
+                        <input
+                            type="hidden"
+                            name="action"
+                            value="update_status"
+                        >
+
+                        <div class="mb-3">
+
+                            <label class="form-label">
+                                Order Status
+                            </label>
+
+                            <select
+                                name="status"
+                                id="status-select"
+                                class="form-select">
+
+                                {% for choice in status_choices %}
+                                    <option
+                                        value="{{ choice.0 }}"
+                                        {% if order.status == choice.0 %}
+                                            selected
+                                        {% endif %}
+                                    >
+                                        {{ choice.1 }}
+                                    </option>
+                                {% endfor %}
+
+                            </select>
+
+                        </div>
+
+                        <div
+                            id="shipping-fields"
+                            {% if order.status != 'Shipped' %}
+                                style="display:none;"
+                            {% endif %}
+                        >
+
+                            <div class="mb-3">
+
+                                <label class="form-label">
+                                    Delivery Partner
+                                </label>
+
+                                <input type="text" name="delivery_partner_name" class="form-control" value="{{ order.delivery_partner_name|default:'' }}">
+
+                            </div>
+
+                            <div class="mb-3">
+
+                                <label class="form-label">
+                                    Tracking ID
+                                </label>
+
+                                <input
+                                    type="text"
+                                    name="tracking_id"
+                                    class="form-control"
+                                    value="{{ order.tracking_id|default:'' }}"
+                                >
+
+                            </div>
+
+                        </div>
+
+                        <button
+                            type="submit"
+                            class="btn btn-success">
+                            Update Order
+                        </button>
+
+                    </form>
+
+                    {% endif %}
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+
+document.addEventListener('DOMContentLoaded', function() {
+
+    const statusSelect = document.getElementById('status-select');
+    const shippingFields = document.getElementById('shipping-fields');
+
+    if (statusSelect) {
+
+        function toggleShippingFields() {
+
+            if (statusSelect.value === 'Shipped') {
+                shippingFields.style.display = 'block';
+            }
+
+            else {
+                shippingFields.style.display = 'none';
+            }
+        }
+
+        toggleShippingFields();
+
+        statusSelect.addEventListener(
+            'change',
+            toggleShippingFields
+        );
+    }
+
+});
+
+</script>
+
+{% endblock %}
